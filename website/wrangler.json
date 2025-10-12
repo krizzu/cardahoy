@@ -1,0 +1,5 @@
+{
+  "name": "cardahoy-website",
+  "compatibility_date": "2025-04-03",
+  "main": "./src/workers/app.ts"
+}

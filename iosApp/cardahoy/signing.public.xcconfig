@@ -1,0 +1,4 @@
+BUNDLE_ID = com.kborowy.cardahoy
+CODE_SIGNING_IDENTITY = Apple Development
+DEVELOPMENT_TEAM=
+

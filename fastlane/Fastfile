@@ -1,0 +1,67 @@
+fastlane_require 'dotenv'
+fastlane_require 'fileutils'
+fastlane_version '2.228.0'
+
+# load env file info
+env_file = File.expand_path('../.env', __dir__)
+if(!File.exist?(env_file))
+    UI.user_error!('file `.env` is missing from root')
+end
+Dotenv.overload env_file
+
+skip_docs # do not generate README.md in fastlane directory
+
+root_dir = File.expand_path("..", __dir__)
+
+private_lane :read_app_version do
+    load_json(json_path: File.expand_path('../app_version.json', __dir__))
+end
+
+platform :android do
+    # Builds signed release android artifact and move it to root
+    lane :build_release do
+       version = read_app_version()
+       build_dir = File.expand_path('composeApp/build', root_dir)
+
+       gradle(
+           task: "composeApp:bundle",
+           build_type: 'Release',
+           project_dir: root_dir,
+           print_command: false,
+           properties: {
+               "APP_BUILD_NUMBER" => version["build_number"],
+               "APP_VERSION" => version["version"],
+               "KEYSTORE_PASSWORD" => ENV["KEYSTORE_PASSWORD"],
+               "KEYSTORE_ALIAS" => ENV["KEYSTORE_ALIAS"],
+               "KEYSTORE_KEY_PASSWORD" => ENV["KEYSTORE_KEY_PASSWORD"],
+           }
+       )
+
+       binary_path = File.expand_path("outputs/bundle/release/composeApp-release.aab", build_dir)
+       UI.message("Binary available at #{binary_path}")
+       FileUtils.mv(binary_path, "#{root_dir}/android-#{version["version"]}.aab")
+    end
+end
+
+platform :ios do
+    lane :build_release do
+        xcode_project_path = File.expand_path('iosApp/cardahoy.xcodeproj', root_dir)
+        version = read_app_version()
+
+        binary_path = gym(
+            project: xcode_project_path,
+            scheme: 'cardahoy',
+            export_method: 'app-store',
+            export_team_id: ENV["DEVELOPMENT_TEAM"],
+            output_name: "ios-#{version["version"]}",
+            output_directory: root_dir,
+            xcargs: {
+                # defaults for build and version number are defined in user's settings
+                :APP_BUILD_NUMBER => "#{version["build_number"].to_i}",
+                :APP_VERSION => version["version"],
+                :PROVISIONING_PROFILE_SPECIFIER => ENV["PROVISIONING_PROFILE_SPECIFIER"],
+                :CODE_SIGNING_IDENTITY => ENV["CODE_SIGNING_IDENTITY"]
+            },
+        )
+    end
+end

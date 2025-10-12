@@ -1,0 +1,100 @@
+[versions]
+agp = "8.10.1"
+android-compileSdk = "35"
+android-minSdk = "26"
+android-targetSdk = "35"
+androidx-activityCompose = "1.10.1"
+androidx-lifecycle = "2.9.0"
+compose-multiplatform = "1.8.0"
+kotlin = "2.1.21"
+coroutines = "1.10.2"
+androidx-room = "2.7.1"
+sqlite = "2.5.1"
+ksp = "2.1.21-2.0.1"
+koin-bom = "4.1.0-Beta11"
+navigation = "2.9.0-beta01"
+serialization-json = "1.8.1"
+accompanist = "0.36.0"
+camerax = "1.5.0-beta01"
+barcode-scanning = "17.3.0"
+kolorpicker = "0.1.2"
+icons-lucide = "1.0.0"
+zxing = "3.5.3"
+composables = "1.37.0"
+qrose = "1.0.1"
+kermit = '2.0.5'
+spotless = "6.25.0"
+calf = "0.8.0"
+composeHotReload = "1.0.0-alpha11"
+datastore = "1.1.7"
+googleServices = "4.4.3"
+firebaseBom = "34.0.0"
+
+[libraries]
+android-gms-playServicesTasks = { module = "com.google.android.gms:play-services-tasks", version = "16.0.1" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
+androidx-lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "androidx-room" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "androidx-room" }
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+androidx-splashscreen = { module = "androidx.core:core-splashscreen", version = "1.0.0" }
+android-datastore-core = { module = "androidx.datastore:datastore", version.ref = "datastore" }
+android-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+coroutines-swing = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "coroutines" }
+coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-playServices = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
+koin-core = { module = "io.insert-koin:koin-core" }
+koin-android = { module = "io.insert-koin:koin-android" }
+koin-compose = { module = "io.insert-koin:koin-compose" }
+koin-compose-vm = { module = "io.insert-koin:koin-compose-viewmodel" }
+navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigation" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization-json" }
+accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
+google-mlkit-barcodescanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "barcode-scanning" }
+compose-colorpicker = { module = "com.kborowy:kolor-picker", version.ref = "kolorpicker" }
+icons-lucide = { module = "com.composables:icons-lucide", version.ref = "icons-lucide" }
+ui-composables-core = { module = "com.composables:core", version.ref = "composables" }
+qrose-core = { module = "io.github.alexzhirkevich:qrose", version.ref = "qrose" }
+qrose-oned = { module = "io.github.alexzhirkevich:qrose-oned", version.ref = "qrose" }
+logger-kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
+logger-crashkios = { module = "co.touchlab.crashkios:crashlytics", version = "0.8.6" }
+logger-crashlytics = { module = "co.touchlab:kermit-crashlytics", version.ref = "kermit" }
+calf-filePicker = { module = "com.mohamedrejeb.calf:calf-file-picker", version.ref = "calf" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+
+# test libs
+tests-robolectric = { module = "org.robolectric:robolectric", version = "4.14.1" }
+tests-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+tests-turbine = { module = "app.cash.turbine:turbine", version = "1.2.1" }
+
+# Contains the basic camera functionality such as SurfaceRequest
+androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+# Contains the CameraXViewfinder composable
+androidx-camera-compose = { module = "androidx.camera:camera-compose", version.ref = "camerax" }
+# Allows us to bind the camera preview to our UI lifecycle
+androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camerax" }
+# The specific camera implementation that renders the preview
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+
+
+[bundles]
+datastore = ["android-datastore-core", "android-datastore-preferences"]
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLibrary = { id = "com.android.library", version.ref = "agp" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+androidxRoom = { id = "androidx.room", version.ref = "androidx-room" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "composeHotReload" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+google-crashlytics = { id = "com.google.firebase.crashlytics", version = "3.0.5" }
