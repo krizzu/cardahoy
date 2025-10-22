@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <span><a href="https://play.google.com/store/apps/details?id=com.kborowy.cardahoy?utm_source=github"><img src="./assets/google-play.png" height="60" alt="Get it on Google Play" /></a></span>
+  <span><a href="https://play.google.com/store/apps/details?id=com.kborowy.cardahoy&utm_source=github"><img src="./assets/google-play.png" height="60" alt="Get it on Google Play" /></a></span>
   &nbsp;
   <span><a href="https://apps.apple.com/app/apple-store/id6749782043?pt=128052262&ct=github&mt=8"><img src="./assets/app-store.png" height="60" alt="Download on the App Store" /></a></span>
 </p>

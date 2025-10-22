@@ -4,7 +4,7 @@ import GoogleAppStore from "../../../../assets/google-play.png";
 import AppShot from "./assets/app.png";
 
 const IosAppStoreLink = "https://apps.apple.com/app/apple-store/id6749782043?pt=128052262&ct=cardahoy-website&mt=8";
-const GooglePlayLink = "https://play.google.com/store/apps/details?id=com.kborowy.cardahoy?utm_source=cardahoy-website";
+const GooglePlayLink = "https://play.google.com/store/apps/details?id=com.kborowy.cardahoy&utm_source=cardahoy-website";
 
 function App() {
   return (
