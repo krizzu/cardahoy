@@ -32,8 +32,8 @@ import androidx.compose.ui.window.PopupPositionProvider
 import com.kborowy.cardahoy.theme.*
 import com.kborowy.cardahoy.ui.typography.Body
 import com.kborowy.colorpicker.KolorPicker
-import com.kborowy.colorpicker.components.HueSliderThumbConfig
-import com.kborowy.colorpicker.components.PickerThumbConfig
+import com.kborowy.colorpicker.config.PickerConfig
+import com.kborowy.colorpicker.config.TrackConfig
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -90,11 +90,11 @@ fun ColorSelector(
                         modifier = Modifier.width(300.dp).height(250.dp),
                         initialColor = selected,
                         onColorSelected = onSelect,
-                        pickerThumbConfig = PickerThumbConfig.Default.copy(size = 12.dp),
-                        hueSliderConfig =
-                            HueSliderThumbConfig.Default.copy(
-                                color = Colors.cardForeground,
-                                height = 16.dp,
+                        pickerConfig = PickerConfig.Circle.copy(pickerPadding = PaddingValues(0.dp)),
+                        trackConfig =
+                            TrackConfig.CircleFilled.copy(
+                                thumbSize = DpSize(16.dp, 16.dp),
+                                trackWidth = 20.dp,
                             ),
                     )
                 }
