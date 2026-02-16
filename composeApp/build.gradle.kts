@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -28,15 +27,11 @@ kotlin {
         }
     }
 
-    jvm("desktop")
-
     sourceSets {
         all {
             // allow to call detachObjCObject in CameraView in iOS
             languageSettings.optIn("kotlin.native.internal.InternalForKotlinNative")
         }
-
-        val desktopMain by getting
 
         commonMain.dependencies {
             implementation(projects.shared)
@@ -87,11 +82,6 @@ kotlin {
             implementation(libs.firebase.crashlytics)
             implementation(libs.androidx.splashscreen)
         }
-
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
-            implementation(libs.coroutines.swing)
-        }
     }
     // opt-in to use Uuid
     compilerOptions { freeCompilerArgs.add("-opt-in=kotlin.uuid.ExperimentalUuidApi") }
@@ -109,9 +99,7 @@ android {
         versionName = project.properties["APP_VERSION"]?.toString() ?: "0.0.1-dev"
     }
 
-    buildFeatures {
-        buildConfig = true
-    }
+    buildFeatures { buildConfig = true }
 
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 
@@ -131,7 +119,7 @@ android {
             proguardFiles(
                 // Default file with automatically generated optimization rules.
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
             signingConfig = signingConfigs.getByName("release")
         }
@@ -143,15 +131,3 @@ android {
 }
 
 dependencies { debugImplementation(compose.uiTooling) }
-
-compose.desktop {
-    application {
-        mainClass = "com.kborowy.cardahoy.MainKt"
-
-        nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.kborowy.cardahoy"
-            packageVersion = "1.0.0"
-        }
-    }
-}
