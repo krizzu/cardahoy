@@ -33,7 +33,7 @@ import com.kborowy.cardahoy.theme.*
 import com.kborowy.cardahoy.ui.typography.Body
 import com.kborowy.cardahoy.utils.backgroundColor
 import com.kborowy.cardahoy.utils.fontColor
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun CardView(

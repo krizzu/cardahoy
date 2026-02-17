@@ -27,23 +27,11 @@ kotlin {
     // https://slack-chats.kotlinlang.org/t/26784473/hi-i-am-getting-this-runtime-error-java-lang-noclassdeffound
     androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } }
 
-
     sourceSets {
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.bundles.composeMultiplatform)
             implementation(libs.ui.composables.core)
             implementation(libs.icons.lucide)
-        }
-
-        val desktopMain by getting
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
-            implementation(libs.coroutines.swing)
         }
     }
 }

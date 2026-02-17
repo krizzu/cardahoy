@@ -36,12 +36,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.shared)
             implementation(projects.uiComponents)
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.bundles.composeMultiplatform)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(project.dependencies.platform(libs.koin.bom))
@@ -63,7 +58,6 @@ kotlin {
         }
 
         androidMain.dependencies {
-            implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
             implementation(libs.androidx.camera.core)
@@ -129,5 +123,3 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 }
-
-dependencies { debugImplementation(compose.uiTooling) }

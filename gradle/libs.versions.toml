@@ -5,12 +5,12 @@ android-minSdk = "26"
 android-targetSdk = "35"
 androidx-activityCompose = "1.10.1"
 androidx-lifecycle = "2.9.0"
-compose-multiplatform = "1.8.0"
-kotlin = "2.1.21"
+compose-multiplatform = "1.10.1"
+kotlin = "2.3.10"
 coroutines = "1.10.2"
 androidx-room = "2.7.1"
 sqlite = "2.5.1"
-ksp = "2.1.21-2.0.1"
+ksp = "2.3.5"
 koin-bom = "4.1.0-Beta11"
 navigation = "2.9.0-beta01"
 serialization-json = "1.8.1"
@@ -19,13 +19,12 @@ camerax = "1.5.0-beta01"
 barcode-scanning = "17.3.0"
 kolorpicker = "2.0.0"
 icons-lucide = "1.0.0"
-zxing = "3.5.3"
 composables = "1.37.0"
 qrose = "1.0.1"
 kermit = '2.0.5'
 spotless = "6.25.0"
 calf = "0.8.0"
-composeHotReload = "1.0.0-alpha11"
+composeHotReload = "1.0.0"
 datastore = "1.1.7"
 googleServices = "4.4.3"
 firebaseBom = "34.0.0"
@@ -42,7 +41,14 @@ androidx-splashscreen = { module = "androidx.core:core-splashscreen", version = 
 android-datastore-core = { module = "androidx.datastore:datastore", version.ref = "datastore" }
 android-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
-coroutines-swing = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "coroutines" }
+
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+compose-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
+
 coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
 coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-playServices = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
@@ -84,6 +90,14 @@ androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.r
 
 [bundles]
 datastore = ["android-datastore-core", "android-datastore-preferences"]
+composeMultiplatform = [
+    "compose-runtime",
+    "compose-foundation",
+    "compose-ui",
+    "compose-preview",
+    "compose-resources",
+    "compose-material"
+]
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

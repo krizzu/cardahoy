@@ -32,7 +32,7 @@ import com.kborowy.cardahoy.theme.Spacing
 import com.kborowy.cardahoy.theme.TextSize
 import com.kborowy.cardahoy.theme.m
 import com.kborowy.cardahoy.ui.typography.Header
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun NavHeader(

@@ -40,7 +40,7 @@ import com.kborowy.cardahoy.ui.inputs.TextInput
 import com.kborowy.cardahoy.ui.typography.Body
 import com.kborowy.cardahoy.utils.random
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun ModifyCardContent(

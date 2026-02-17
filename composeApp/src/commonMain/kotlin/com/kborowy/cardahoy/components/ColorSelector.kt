@@ -34,7 +34,7 @@ import com.kborowy.cardahoy.ui.typography.Body
 import com.kborowy.colorpicker.KolorPicker
 import com.kborowy.colorpicker.config.PickerConfig
 import com.kborowy.colorpicker.config.TrackConfig
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

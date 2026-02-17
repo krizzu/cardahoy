@@ -32,7 +32,7 @@ import com.composables.icons.lucide.Video
 import com.kborowy.cardahoy.components.IconImage
 import com.kborowy.cardahoy.theme.*
 import com.kborowy.cardahoy.ui.typography.Body
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun SheetActionButton(
