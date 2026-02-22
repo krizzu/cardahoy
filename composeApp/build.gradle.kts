@@ -37,6 +37,7 @@ kotlin {
             implementation(projects.shared)
             implementation(projects.uiComponents)
             implementation(libs.bundles.composeMultiplatform)
+
             implementation(libs.androidx.lifecycle.viewmodel.compose)
             implementation(libs.androidx.lifecycle.runtime.compose)
             implementation(project.dependencies.platform(libs.koin.bom))
@@ -60,10 +61,8 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
-            implementation(libs.androidx.camera.core)
-            implementation(libs.androidx.camera.compose)
-            implementation(libs.androidx.camera.lifecycle)
-            implementation(libs.androidx.camera.camera2)
+            implementation(libs.bundles.androidCamera)
+
             implementation(libs.accompanist.permissions)
             implementation(libs.google.mlkit.barcodescanning)
             implementation(libs.coroutines.android)
